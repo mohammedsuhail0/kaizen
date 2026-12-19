@@ -4,6 +4,6 @@ Public site for https://kaizen-agency.vercel.app/. Vite builds studio/ and copie
 
 Use Node 24 or 26 and npm ci, npm run lint, npm run build, npm run preview. Run npm audit before release. Vercel serves / and rewrites /pricing to the app. Review the Vercel preview before merging to main.
 
-Contact links open visitors’ email and WhatsApp apps. Visitors send their own messages. No server receives or stores the brief. The public recipient is in studio/KaizenArchitecture.tsx and the WhatsApp number in studio/contact.ts. Do not put API keys or private credentials in frontend code.
+The production form posts to api/brief.js. Set KAIZEN_GMAIL_APP_PASSWORD as a sensitive production variable in Vercel and redeploy after rotation. Gmail delivers the brief to a fixed inbox. The submitter is the reply-to address. No brief database is used. WhatsApp and fallback email drafts are sent by the visitor. Never put private credentials in client code.
 
 For rollback, promote the last verified safe deployment. Do not restore the retired chat integration without removing historical credentials and rotating the key.

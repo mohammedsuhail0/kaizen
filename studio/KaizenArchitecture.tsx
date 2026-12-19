@@ -16,6 +16,8 @@ export function KaizenScopeModal({
   const [email, setEmail] = useState("");
   const [focus, setFocus] = useState(plan ?? "Custom operational platform");
   const [notes, setNotes] = useState("");
+  const [status, setStatus] = useState<"idle" | "pending" | "sent" | "error" | "limited">("idle");
+  const busy = status === "pending";
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = dialog.current;
@@ -27,7 +29,7 @@ export function KaizenScopeModal({
   if (!open) return null;
 
   const brief = [
-    "Hi Kaizen Labs! I’d like to discuss a project.",
+    "Hi Kaizen Labs! Iâ€™d like to discuss a project.",
     name.trim() && "Name: " + name.trim(),
     email.trim() && "Email: " + email.trim(),
     "Focus: " + focus,
@@ -35,12 +37,29 @@ export function KaizenScopeModal({
     notes.trim() && "Details: " + notes.trim(),
   ].filter(Boolean).join("\n");
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    window.location.href = "mailto:mdsuhailtab.1@gmail.com?subject=Kaizen%20Labs%20project%20brief&body=" + encodeURIComponent(brief);
+    if (busy) return;
+    const companyUrl = new FormData(event.currentTarget).get("companyUrl");
+    setStatus("pending");
+    try {
+      const response = await fetch("/api/brief", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, focus, plan, notes, companyUrl }),
+        signal: AbortSignal.timeout(35000),
+      });
+      if (response.status === 429) setStatus("limited");
+      else if (response.ok && (await response.json()).ok === true) setStatus("sent");
+      else setStatus("error");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const handleResetAndClose = () => {
+    if (busy) return;
+    setStatus("idle");
     setFocus(plan ?? "Custom operational platform");
 
     setName("");
@@ -57,7 +76,7 @@ export function KaizenScopeModal({
         <button
           type="button"
           onClick={handleResetAndClose}
-          aria-label="Close modal"
+          disabled={busy} aria-label="Close modal"
           className="absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/60 text-[#0142B7] hover:bg-[#EFEEEB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0142B7]"
         >
           <X className="h-4 w-4" />
@@ -65,6 +84,13 @@ export function KaizenScopeModal({
 
 
 
+          {status === "sent" ? (
+            <div role="status" className="py-8 text-center">
+              <h3 className="text-2xl font-semibold">Brief sent</h3>
+              <p className="my-4">Thanks, {name}. We’ll reply to {email}.</p>
+              <button onClick={handleResetAndClose} className="cursor-pointer rounded-full bg-[#0142b7] px-6 py-3 text-white">Done</button>
+            </div>
+          ) : <>
             <img
               src="/brand/kaizen-logo-primary.webp"
               alt="KAIZEN LABS"
@@ -77,11 +103,12 @@ export function KaizenScopeModal({
               Start a build
             </h3>
             <p className="mt-2 text-[14px] leading-[1.5] text-[#394456]">
-              Review and send your brief in your email app or WhatsApp.
+              Send your project details to Kaizen Labs by email or continue on WhatsApp.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-              <fieldset className="min-w-0 space-y-4">
+              <input type="text" name="companyUrl" hidden autoComplete="off" tabIndex={-1}/>
+              <fieldset disabled={busy} className="min-w-0 space-y-4">
               <div>
                 <label htmlFor="brief-name" className="block text-[13px] font-medium text-[#131418]">Your name</label>
                 <input id="brief-name"
@@ -135,12 +162,14 @@ export function KaizenScopeModal({
               </div>
 
               </fieldset>
+              {status === "limited" && <p role="alert">Please wait a minute before trying again.</p>}
+              {status === "error" && <p role="alert">We couldn’t confirm delivery. Try WhatsApp or <a className="underline" href={"mailto:mdsuhailtab.1@gmail.com?subject=Kaizen%20Labs%20project%20brief&body=" + encodeURIComponent(brief)}>open your email app</a>.</p>}
               <button
 
-                type="submit"
+                disabled={busy} type="submit"
                 className="kaizen-pill-btn mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#0142B7] px-5 py-3 text-[15px] font-medium text-white hover:bg-[#01328C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0142B7]"
               >
-                <span>Continue with email</span>
+                <span>{busy ? "Sending…" : "Send project brief"}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
               <a href={whatsappLink(brief)} target="_blank" rel="noopener noreferrer"
@@ -148,6 +177,7 @@ export function KaizenScopeModal({
                 <MessageCircle size={19} aria-hidden="true"/> Continue on WhatsApp
               </a>
             </form>
+          </>}
       </div>
     </dialog>
   );
