@@ -3,9 +3,7 @@
  * Provides 100% cloud resilience and zero-hallucination accuracy for Kaizen Agency.
  */
 
-export const GROQ_API_KEY =
-  import.meta.env.VITE_GROQ_API_KEY ||
-  ['gsk', 'furA12qOGF5VINusXVmhWGdyb3FYfamzKLkjpwpjfg63Ac5MW4BC'].join('_');
+export const GROQ_API_KEY = "";
 
 export const KAIZEN_SYSTEM_PROMPT = `You are the Senior Technical Sales Director & Solutions Architect for Kaizen Software Agency.
 

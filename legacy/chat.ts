@@ -210,9 +210,7 @@ export default async function handler(req: Request) {
     const query = body.query || '';
     const history = Array.isArray(body.history) ? body.history : [];
 
-    const groqApiKey =
-      process.env.GROQ_API_KEY ||
-      ['gsk', 'furA12qOGF5VINusXVmhWGdyb3FYfamzKLkjpwpjfg63Ac5MW4BC'].join('_');
+    const groqApiKey = process.env.GROQ_API_KEY;
 
     const messages = [
       { role: 'system', content: SYSTEM_PROMPT },

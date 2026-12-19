@@ -1,0 +1,65 @@
+.plans,.duo {
+  display:grid;
+  grid-template-columns: .85fr 1.15fr;
+  align-items:center;
+  gap:6%;
+}
+.plans {width:min(88%,1230px);margin:auto;padding:128px 0 55px}
+.about {background:linear-gradient(135deg,#fff 30%,#eff5ff);overflow:hidden}
+.duo {grid-template-columns:1.15fr .85fr;padding:108px 0 85px}
+.duo h2,.plans h1,.sheet h2 {font:700 clamp(46px,5.2vw,78px)/1.03 var(--font-manrope);letter-spacing:-.055em;margin:22px 0}
+.duo h2 span,.plans h1 span,.duo a {color:#0142b7}
+.duo p,.intro {font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:#475465;max-width:53ch;margin:16px 0}
+.duo a {display:inline-flex;gap:10px;align-items:center;font-weight:600;margin-top:14px}
+.identity {display:grid;place-items:center;position:relative;aspect-ratio:1}
+.identity img {width:60%;filter:drop-shadow(0 14px 25px #0142b71a)}
+.identity:before,.identity:after {content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid #0142b732;border-top:3px solid #0142b7;border-right-color:transparent}
+.identity:after {inset:13%;rotate:160deg;border-top-width:6px}
+.chooser {margin-top:32px;border-bottom:1px solid #d3dceb}
+.chooser button,.action {display:flex;align-items:center;width:100%;gap:14px;font-weight:600;cursor:pointer}
+.chooser button {text-align:left;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.035em;border-top:1px solid #d3dceb;padding:20px 0;transition:color .24s}
+.chooser svg:last-child {margin-left:auto;transition:transform .24s}
+.chooser button:is(:hover,[aria-pressed=true]) {color:#0142b7}
+.chooser button[aria-pressed=true] svg:last-child {transform:rotate(45deg)}
+.board {padding:clamp(16px,2.4vw,38px);border-radius:32px;background:linear-gradient(115deg,#edf4ff 33%,#c6dcff 33% 44%,#749ee8 44% 54%,#0142b7 54%);min-width:0}
+.sheet {padding:clamp(20px,2.4vw,36px);border-radius:21px;background:linear-gradient(145deg,#fffffff2,#ffffffde);box-shadow:0 14px 30px #0b28692b,inset 0 1px 2px white}
+.sheet h2 {font-size:clamp(30px,3vw,44px)}
+.priceLine,.delivery {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.priceLine {font-size:13px;color:#0142b7;font-weight:600}
+.priceLine span:first-child {letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.tiers {display:flex;padding:4px;border-radius:14px;background:#0142b710;margin-bottom:18px}
+.tiers button {flex:1;cursor:pointer;padding:10px 0;font-size:13px;font-weight:600;border-radius:11px}
+.tiers button[aria-pressed=true] {background:white;color:#0142b7;box-shadow:0 2px 6px #1832571a}
+.change p {color:#435062;line-height:1.5}
+.change ul {margin:22px 0;display:grid;gap:10px}
+.change li {display:flex;gap:10px;line-height:1.45;font-size:14px}
+.change li svg {flex-shrink:0;color:#0142b7;margin-top:2px}
+.delivery {border-top:1px solid #0142b729;padding:18px 0;font-size:14px}
+.delivery strong {font-size:20px;letter-spacing:-.04em}
+.action {background:#0142b7;color:white;padding:15px 22px;justify-content:space-between;border-radius:40px}
+.action:hover {background:#00348f}
+@media(max-width:900px) {
+  .plans,.duo {grid-template-columns:1fr;gap:28px;padding:108px 0 40px}
+  .identity {width:min(86%,360px);margin:auto}
+  .chooser {margin-top:20px}
+  .chooser button {padding:14px 0}
+  .chooser button[aria-pressed=true] svg:last-child {transform:rotate(135deg)}
+  .plans {width:92%}
+  .plans>div:first-child {padding:0 2%}
+}
+@media(max-width:639px) {
+  .duo {padding-top:88px}
+  .plans {padding-top:98px}
+  .board {padding:10px;border-radius:25px}
+  .sheet {padding:20px 15px;border-radius:18px}
+  .tiers {display:grid;grid-template-columns:1fr 1fr}
+  .priceLine {font-size:12px}
+  .duo h2,.plans h1 {font-size:clamp(36px,11vw,54px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .change {animation:appear .32s ease-out}
+  .identity:before {animation:spin 18s linear infinite}
+  .identity:after {animation:spin 14s linear reverse infinite}
+}
+@keyframes spin {to {transform:rotate(1turn)}}
+@keyframes appear {from {opacity:.35;transform:translateY(7px)}}

@@ -1,0 +1,10 @@
+@import "tailwindcss" source(none);
+@source "./";
+@font-face{font-family:Inter;src:url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
+:root{--font-inter:Inter,system-ui,sans-serif;--font-manrope:Manrope,system-ui,sans-serif;--font-geist-mono:ui-monospace,monospace}
+body{font-family:var(--font-inter);color:#131418}
+h1,h2,h3{font-family:var(--font-manrope)}
+:focus-visible{outline:2px solid #0142b7;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

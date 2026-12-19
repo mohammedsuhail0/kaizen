@@ -1,32 +1,9 @@
-# React + TypeScript + Vite
+# KAIZEN Labs
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Public site for https://kaizen-agency.vercel.app/. Vite builds studio/ and copies media/ into dist/. The original src/, public/, legacy/ and groq-agentic-rag/ are outside the production build. Keep them out of deployment.
 
-Currently, two official plugins are available:
+Use Node 24 or 26 and npm ci, npm run lint, npm run build, npm run preview. Run npm audit before release. Vercel serves / and rewrites /pricing to the app. Review the Vercel preview before merging to main.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Contact links open visitors’ email and WhatsApp apps. Visitors send their own messages. No server receives or stores the brief. The public recipient is in studio/KaizenArchitecture.tsx and the WhatsApp number in studio/contact.ts. Do not put API keys or private credentials in frontend code.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+For rollback, promote the last verified safe deployment. Do not restore the retired chat integration without removing historical credentials and rotating the key.

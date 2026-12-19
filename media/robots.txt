@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kaizen-agency.vercel.app/sitemap.xml

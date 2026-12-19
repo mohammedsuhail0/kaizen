@@ -1,0 +1,7 @@
+src/
+public/
+legacy/
+groq-agentic-rag/
+.env*
+*.local
+netlify.toml

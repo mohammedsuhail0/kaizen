@@ -1,0 +1,43 @@
+.control {
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.control span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: white;
+  background: #0142b7;
+  box-shadow: 0 4px 18px #13141840, inset 0 0 0 1px #ffffff40;
+  pointer-events: none;
+  opacity: 0;
+  scale: .75;
+}
+.control:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+@media (min-width: 64rem) { .control { inset: 8px } }
+@media (hover: hover) and (pointer: fine) {
+  .control:hover { cursor: none }
+  .control:hover span {
+    left: clamp(26px, var(--x, 50%), 100% - 26px);
+    top: clamp(26px, var(--y, 50%), 100% - 26px);
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (hover: none) {
+  .control[data-paused="true"] span { opacity: 1; scale: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .control:hover span { transition: opacity .14s, scale .18s }
+}
