@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { FAQS } from "../lib/faq.js";
 import { render } from "../dist-ssr/render.js";
 import { origin, instagram, services, guide, serverInfo, capabilities, resource, protocolVersion } from "../lib/agency.js";
@@ -51,6 +51,9 @@ for (const [path, [title, description]] of Object.entries(pages)) {
   if ((html.match(/<h1[ >]/g) || []).length !== 1) throw Error("Expected one heading for " + path);
   await writeFile("dist" + (path === "/" ? "/index" : path) + ".html", html);
 }
+// Vercel resolves an existing index.html before conditional rewrites.
+// Keep Vite's normal index for local preview, route both formats on Vercel.
+if (process.env.VERCEL === "1") await rename("dist/index.html", "dist/home.html");
 await mkdir("dist/.well-known/mcp", { recursive: true });
 await writeFile("dist/.well-known/mcp/server-card.json", JSON.stringify({
   $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
