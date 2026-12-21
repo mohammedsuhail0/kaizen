@@ -8,7 +8,7 @@ export function KaizenPricingPage() {
   const [plan, setPlan] = useState<string | null>(null);
   return (
     <div className="min-h-screen bg-white text-[#131418]">
-      <KaizenHeader onOpenScope={() => setPlan("")} />
+      <KaizenHeader isPricing onOpenScope={() => setPlan("")} />
       <main>
         <KaizenPricingSection onOpenScope={setPlan} />
         <p className="mx-auto max-w-3xl px-6 pb-14 text-center text-sm leading-6 text-[#515762]">
@@ -36,7 +36,7 @@ export function KaizenPricingPage() {
             <a href="/pricing" className="font-medium text-[#0142B7]">
               Pricing
             </a>
-            <a href="/#about" className="hover:text-[#131418]">
+            <a href="/about" className="hover:text-[#131418]">
               About
             </a>
           </div>

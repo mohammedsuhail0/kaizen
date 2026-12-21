@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no
 Sitemap: https://kaizen-agency.vercel.app/sitemap.xml

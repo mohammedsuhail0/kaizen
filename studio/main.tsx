@@ -1,11 +1,11 @@
 import { useLayoutEffect } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
-import { KaizenHomeRedesign } from "./KaizenHomeRedesign";
-import { KaizenPricingPage } from "./KaizenPricingPage";
+import { Page } from "./Pages";
+import { registerGuide } from "./webmcp";
 
-const pricing = location.pathname.replace(/\/$/, "") === "/pricing";
-if (pricing) document.title = "Plans & Pricing | KAIZEN LABS";
+const path = location.pathname.replace(/\/$/, "") || "/";
+if (path === "/") registerGuide();
 const oldLinks: Record<string, string> = { hero:"home", demos:"work", quotation:"faq" };
 const target = location.hash.slice(1) || new URLSearchParams(location.search).get("section");
 export function Site() {
@@ -22,8 +22,12 @@ export function Site() {
       }
     });
   }, []);
-  return pricing ? <KaizenPricingPage/> : <KaizenHomeRedesign/>;
+  return <Page path={path}/>;
 }
 
 if (target === "bundles") location.replace("/pricing");
-else createRoot(document.getElementById("root")!).render(<Site/>);
+else {
+  const root = document.getElementById("root")!;
+  if (root.hasChildNodes()) hydrateRoot(root, <Site/>);
+  else createRoot(root).render(<Site/>);
+}

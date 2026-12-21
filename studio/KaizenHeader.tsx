@@ -121,11 +121,11 @@ function MobileMenu({ onContact }: { onContact: () => void }) {
 
 
 export function KaizenHeader({
-  onOpenScope,
+  onOpenScope, isPricing = false,
 }: {
+  isPricing?: boolean;
   onOpenScope: () => void;
 }) {
-  const pathname = window.location.pathname;
   const [servicesOpen, setServicesOpen] = useState(false);
   const headerWrapRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -148,7 +148,7 @@ export function KaizenHeader({
     };
   }, []);
 
-  const isPricing = pathname === "/pricing";
+
 
   return (
     <div

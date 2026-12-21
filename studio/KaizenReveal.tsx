@@ -10,7 +10,7 @@ export function KaizenReveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -33,6 +33,7 @@ export function KaizenReveal({
   return (
     <div
       ref={ref}
+      data-reveal=""
       className={className}
       style={{
         opacity: visible ? 1 : 0,

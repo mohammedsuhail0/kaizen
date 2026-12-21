@@ -27,7 +27,9 @@ export function KaizenHomeRedesign() {
               <a href="#work">Work</a>
               <a href="#services">Services</a>
               <a href="/pricing">Pricing</a>
-              <a href="#about">About</a>
+              <a href="/about">About</a>
+              <a href="/contact">Contact</a>
+              <a href="/terms">Terms</a>
               <a href="#faq">FAQ</a>
             </nav>
           </div>

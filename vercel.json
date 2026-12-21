@@ -3,9 +3,16 @@
   "framework":"vite",
   "buildCommand":"npm run build",
   "outputDirectory":"dist",
-  "rewrites":[{"source":"/pricing","destination":"/index.html"}],
-  "redirects":[{"source":"/about","destination":"/#about","permanent":false}],
+  "rewrites":[
+    {"source":"/","has":[{"type":"header","key":"accept","value":".*text/markdown.*"}],"missing":[{"type":"header","key":"accept","value":".*text/markdown *; *q=0([.]0+)? *(,.*)?"}],"destination":"/guide.md"},
+    {"source":"/:page(about|contact|terms|pricing)","destination":"/:page.html"}
+  ],
   "headers":[
+    {"source":"/","headers":[
+      {"key":"Link","value":"</llms.txt>; rel=alternate; type=\"text/plain\", </guide.md>; rel=alternate; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=service-desc; type=\"application/json\""},
+      {"key":"Vary","value":"Accept"}
+    ]},
+    {"source":"/guide.md","headers":[{"key":"Content-Type","value":"text/markdown; charset=utf-8"}]},
     {"source":"/(.*)","headers":[
       {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self' mailto:"},
       {"key":"X-Content-Type-Options","value":"nosniff"},
