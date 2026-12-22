@@ -2,7 +2,7 @@ import { caseStudy, rijal, studies, offerings } from "../lib/work.js";
 import { Editorial } from "./Editorial";
 import { KaizenHomeRedesign } from "./KaizenHomeRedesign";
 import { KaizenPricingPage } from "./KaizenPricingPage";
-import { instagram, whatsapp } from "../lib/agency.js";
+import { clutch, instagram, whatsapp } from "../lib/agency.js";
 
 const details = {
   about: {
@@ -51,6 +51,7 @@ export function Page({ path }: { path: string }) {
           <a className="rounded-full bg-[#0142B7] px-6 py-3 font-semibold text-white" href={whatsapp}>WhatsApp KAIZEN</a>
           <a href="tel:+916301633463">+91 63016 33463</a>
           <a href={instagram}>Instagram</a>
+          <a href={clutch}>Clutch</a>
         </div>
         {key === "about" && <a className="mt-6 block font-semibold text-[#0142b7]" href={caseStudy.path}>Read the RAWR Gym case study →</a>}
         {key === "about" && <a className="mt-4 block font-semibold text-[#0142b7]" href={rijal.path}>Explore Rijal al-Fajr, our prayer tracker →</a>}

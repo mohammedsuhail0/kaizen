@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { FAQS } from "../lib/faq.js";
 import { render } from "../dist-ssr/render.js";
 import { personalProjects, rijal, studies, offerings } from "../lib/work.js";
-import { origin, instagram, guide, serverInfo, capabilities, resource, protocolVersion } from "../lib/agency.js";
+import { origin, instagram, clutch, guide, serverInfo, capabilities, resource, protocolVersion } from "../lib/agency.js";
 
 const pages = {
   ...Object.fromEntries([...studies, ...offerings].map(item => [item.path, [item.seo, item.description]])),
@@ -15,7 +15,7 @@ const pages = {
 
 const company = {
   foundingDate: "2025",
-  sameAs: [instagram],
+  sameAs: [instagram, clutch],
   "@type": "Organization", "@id": origin + "/#studio", name: "KAIZEN Labs", url: origin + "/",
   logo: origin + "/brand/kaizen-mark.png", telephone: "+916301633463",
   address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },

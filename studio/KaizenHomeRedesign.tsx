@@ -1,4 +1,5 @@
 import { KaizenReelHero } from "./KaizenReelHero";
+import { clutch } from "../lib/agency.js";
 import { useState } from "react";
 import { ArrowUp } from "lucide-react";
 import styles from "./KaizenSections.module.css";
@@ -31,6 +32,7 @@ export function KaizenHomeRedesign() {
               <a href="/contact">Contact</a>
               <a href="/terms">Terms</a>
               <a href="#faq">FAQ</a>
+              <a href={clutch}>Clutch</a>
             </nav>
           </div>
           <a className={styles.signature} href="#home" aria-label="KAIZEN LABS home"
