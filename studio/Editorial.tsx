@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { caseStudy, offerings } from "../lib/work.js";
+import { caseStudy, rijal, studies, offerings } from "../lib/work.js";
 import { KaizenHeader } from "./KaizenHeader";
 import { KaizenScopeModal } from "./KaizenArchitecture";
 
@@ -9,7 +9,8 @@ type Story = typeof caseStudy | (typeof offerings)[number];
 export function Editorial({ story }: { story: Story }) {
   const [open, setOpen] = useState(false);
   const project = !("prompt" in story);
-  const plan = project ? "Management systems" : story.title;
+  const inHouse = story.path === rijal.path;
+  const plan = inHouse ? "Custom software & AI" : project ? "Management systems" : story.title;
   return (
     <div className="text-[#131418]">
       <KaizenHeader onOpenScope={() => setOpen(true)} />
@@ -29,11 +30,14 @@ export function Editorial({ story }: { story: Story }) {
               <p className="text-lg leading-relaxed text-[#454d5e]">{story.intro}</p>
               <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-semibold">
                 <button onClick={() => setOpen(true)} className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#0142b7] px-5 py-3 text-white hover:bg-[#00328c]">Start a project <ArrowUpRight size={17}/></button>
-                {project ? <a href="https://rawrgym.in/">Visit RAWR Gym ↗</a> : <a href="/pricing">Plans & pricing →</a>}
+                {inHouse ? <a href={rijal.url}>Open Rijal al-Fajr ↗</a> : project ? <a href="https://rawrgym.in/">Visit RAWR Gym ↗</a> : <a href="/pricing">Plans & pricing →</a>}
               </div>
             </div>
           </header>
-          {project && <figure>
+          {inHouse ? <figure>
+            <img className="mx-auto w-full max-w-3xl rounded-2xl" src={rijal.image} alt="Rijal al-Fajr daily prayer screen with sample check-ins" />
+            <figcaption className="mt-3 text-center text-sm text-[#515762]">An in-house KAIZEN Labs product · Demo data</figcaption>
+          </figure> : project && <figure>
             <img className="w-full rounded-2xl object-cover aspect-[4/3] sm:aspect-[2.5/1]" src="/showcase/images/rawr-floor.webp" alt="The training floor at RAWR Gym in Jahanuma" />
             <figcaption className="mt-3 text-sm text-[#515762]">RAWR Gym · Jahanuma, Hyderabad</figcaption>
           </figure>}
@@ -44,6 +48,10 @@ export function Editorial({ story }: { story: Story }) {
                 <p className="mt-8 text-2xl font-semibold tracking-tight sm:text-3xl">{story.prompt}</p>
                 <p className="mt-8 leading-7 text-blue-100">Start with one example. We’ll use it to plan a free preview and quote the features you choose.</p>
                 <a className="mt-6 inline-flex items-center gap-2 font-semibold" href="/contact">Contact KAIZEN <ArrowRight size={17}/></a>
+              </> : inHouse ? <>
+                <h2 className="text-xl font-semibold">Try the household flow</h2>
+                <p className="mt-4 leading-7">Choose a city, add a second profile and switch between them from the name at the top of the Today screen.</p>
+                <a href={rijal.url} className="mt-6 inline-flex items-center gap-2 font-semibold">Open the app <ArrowUpRight size={17}/></a>
               </> : <>
                 <h2 className="text-xl font-semibold">How daily collections work</h2>
                 <p className="mt-3 text-sm leading-6 text-blue-100">Example only. A member pays a ₹2,000 invoice in two instalments.</p>
@@ -62,9 +70,9 @@ export function Editorial({ story }: { story: Story }) {
         </article>
         <nav aria-label="Explore KAIZEN" className="border-t border-[#dce2ec] py-12">
           <h2 className="mb-6 text-3xl font-bold tracking-tight">Explore KAIZEN</h2>
-          <div className="grid gap-x-12 sm:grid-cols-2">{[caseStudy, ...offerings].filter(item => item.path !== story.path).map(item =>
+          <div className="grid gap-x-12 sm:grid-cols-2">{[...studies, ...offerings].filter(item => item.path !== story.path).map(item =>
             <a key={item.path} href={item.path} className="flex items-center justify-between border-b border-[#dce2ec] py-4 font-semibold hover:text-[#0142b7]">
-              {item === caseStudy ? "RAWR Gym case study" : item.title}<ArrowUpRight size={18}/>
+              {item === caseStudy || item === rijal ? item.title + " case study" : item.title}<ArrowUpRight size={18}/>
             </a>)}</div>
         </nav>
       </main>

@@ -1,11 +1,11 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { FAQS } from "../lib/faq.js";
 import { render } from "../dist-ssr/render.js";
-import { caseStudy, offerings } from "../lib/work.js";
+import { rijal, studies, offerings } from "../lib/work.js";
 import { origin, instagram, guide, serverInfo, capabilities, resource, protocolVersion } from "../lib/agency.js";
 
 const pages = {
-  ...Object.fromEntries([caseStudy, ...offerings].map(item => [item.path, [item.seo, item.description]])),
+  ...Object.fromEntries([...studies, ...offerings].map(item => [item.path, [item.seo, item.description]])),
   "/": ["Web Design & Custom Software in Hyderabad | KAIZEN Labs", "KAIZEN Labs builds websites, online stores and management software in Hyderabad. Explore our work and request a free preview before you pay."],
   "/pricing": ["Website & Software Plans and Pricing | KAIZEN Labs", "Compare website, management system and custom AI software plans. Get a free preview and a fixed quote based on your project scope."],
   "/about": ["About KAIZEN Labs | Hyderabad Design & Software Studio", "See how KAIZEN Labs designs websites and business tools, from a working preview to membership and billing software for RAWR Gym."],
@@ -35,11 +35,13 @@ for (const [path, [title, description]] of Object.entries(pages)) {
       nodes.push({ "@type": "Service", name: item.title, description: item.description, provider: studio, url: origin + item.path });
     }
   }
-  const isCase = path === caseStudy.path;
+  const isCase = studies.some(item => item.path === path);
+  const isRijal = path === rijal.path;
+  const caseImage = isRijal ? rijal.image : "/showcase/images/rawr-floor.webp";
   if (isCase) {
     nodes.push({ "@type": "Article", headline: title, description, author: studio, publisher: studio,
-      mainEntityOfPage: url, image: origin + "/showcase/images/rawr-floor.webp",
-      about: { "@type": "ExerciseGym", name: "RAWR Gym", url: "https://rawrgym.in/" } });
+      mainEntityOfPage: url, image: origin + caseImage,
+      about: isRijal ? { "@type": "WebApplication", name: rijal.title, url: rijal.url, creator: studio } : { "@type": "ExerciseGym", name: "RAWR Gym", url: "https://rawrgym.in/" } });
   }
   if (path === "/") {
     nodes.push({ "@type": "FAQPage", url: url + "#faq", mainEntity: FAQS.map(({q, a}) => ({
@@ -50,7 +52,7 @@ for (const [path, [title, description]] of Object.entries(pages)) {
     '<title>' + escape(title) + '</title>',
     '<meta name="description" content="' + escape(description) + '">',
     '<link rel="canonical" href="' + url + '">',
-    ...Object.entries({title, description, url, type: isCase ? "article" : "website", site_name: company.name, image: origin + (isCase ? "/showcase/images/rawr-floor.webp" : "/brand/kaizen-logo-primary.webp")}).map(
+    ...Object.entries({title, description, url, type: isCase ? "article" : "website", site_name: company.name, image: origin + (isCase ? caseImage : "/brand/kaizen-logo-primary.webp")}).map(
       ([key, value]) => '<meta property="og:' + key + '" content="' + escape(value) + '">'
     ),
     '<meta name="twitter:card" content="summary">',

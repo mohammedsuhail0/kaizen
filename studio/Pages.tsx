@@ -1,4 +1,4 @@
-import { caseStudy, offerings } from "../lib/work.js";
+import { caseStudy, rijal, studies, offerings } from "../lib/work.js";
 import { Editorial } from "./Editorial";
 import { KaizenHomeRedesign } from "./KaizenHomeRedesign";
 import { KaizenPricingPage } from "./KaizenPricingPage";
@@ -31,7 +31,7 @@ const details = {
 
 export function Page({ path }: { path: string }) {
   if (path === "/pricing") return <KaizenPricingPage />;
-  const story = [caseStudy, ...offerings].find(item => item.path === path);
+  const story = [...studies, ...offerings].find(item => item.path === path);
   if (story) return <Editorial story={story} />;
   const key = path.slice(1);
   if (!Object.hasOwn(details, key)) return <KaizenHomeRedesign />;
@@ -53,6 +53,7 @@ export function Page({ path }: { path: string }) {
           <a href={instagram}>Instagram</a>
         </div>
         {key === "about" && <a className="mt-6 block font-semibold text-[#0142b7]" href={caseStudy.path}>Read the RAWR Gym case study →</a>}
+        {key === "about" && <a className="mt-4 block font-semibold text-[#0142b7]" href={rijal.path}>Explore Rijal al-Fajr, our prayer tracker →</a>}
       </main>
       <nav className="flex flex-wrap gap-6 border-t border-gray-200 pt-6 text-[#0142B7]">
         <a href="/">Home</a><a href="/#work">Work</a><a href="/pricing">Pricing</a>
