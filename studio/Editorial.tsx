@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { caseStudy, rijal, studies, offerings } from "../lib/work.js";
+import { caseStudy, rijal, personalProjects, studies, offerings } from "../lib/work.js";
 import { KaizenHeader } from "./KaizenHeader";
 import { KaizenScopeModal } from "./KaizenArchitecture";
 
-type Story = typeof caseStudy | (typeof offerings)[number];
+type Story = (typeof studies)[number] | (typeof offerings)[number];
 
 export function Editorial({ story }: { story: Story }) {
   const [open, setOpen] = useState(false);
   const project = !("prompt" in story);
+  const personal = personalProjects.find(item => item.path === story.path);
   const inHouse = story.path === rijal.path;
-  const plan = inHouse ? "Custom software & AI" : project ? "Management systems" : story.title;
+  const plan = personal || inHouse ? "Custom software & AI" : project ? "Management systems" : story.title;
   return (
     <div className="text-[#131418]">
       <KaizenHeader onOpenScope={() => setOpen(true)} />
@@ -20,7 +21,7 @@ export function Editorial({ story }: { story: Story }) {
             <div>
               <a href={project ? "/#work" : "/#services"} className="inline-flex items-center gap-3 text-sm font-bold text-[#0142b7]">
                 <span aria-hidden className="h-4 w-1.5 -skew-x-[25deg] bg-current shadow-[9px_0_currentColor,18px_0_currentColor] mr-5" />
-                {project ? "Case study" : "Services"} / Hyderabad
+                {personal ? "Personal project" : project ? "Case study" : "Services"} / Hyderabad
               </a>
               <h1 className="mt-5 text-[clamp(2.25rem,6vw,5.5rem)] leading-[1.06] font-bold tracking-[-.055em]">
                 {story.title}<span className="text-[#0142b7]">.</span>
@@ -30,11 +31,14 @@ export function Editorial({ story }: { story: Story }) {
               <p className="text-lg leading-relaxed text-[#454d5e]">{story.intro}</p>
               <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-semibold">
                 <button onClick={() => setOpen(true)} className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#0142b7] px-5 py-3 text-white hover:bg-[#00328c]">Start a project <ArrowUpRight size={17}/></button>
-                {inHouse ? <a href={rijal.url}>Open Rijal al-Fajr ↗</a> : project ? <a href="https://rawrgym.in/">Visit RAWR Gym ↗</a> : <a href="/pricing">Plans & pricing →</a>}
+                {personal ? <a href={personal.url}>Open {story.title} ↗</a> : inHouse ? <a href={rijal.url}>Open Rijal al-Fajr ↗</a> : project ? <a href="https://rawrgym.in/">Visit RAWR Gym ↗</a> : <a href="/pricing">Plans & pricing →</a>}
               </div>
             </div>
           </header>
-          {inHouse ? <figure>
+          {personal ? <figure>
+            <img className="mx-auto w-full max-w-4xl rounded-2xl" src={personal.image} alt={story.title + " sign-in page"} />
+            <figcaption className="mt-3 text-center text-sm text-[#515762]">{story.title} · Personal project · Public interface</figcaption>
+          </figure> : inHouse ? <figure>
             <img className="mx-auto w-full max-w-3xl rounded-2xl" src={rijal.image} alt="Rijal al-Fajr daily prayer screen with sample check-ins" />
             <figcaption className="mt-3 text-center text-sm text-[#515762]">An in-house KAIZEN Labs product · Demo data</figcaption>
           </figure> : project && <figure>
@@ -48,6 +52,10 @@ export function Editorial({ story }: { story: Story }) {
                 <p className="mt-8 text-2xl font-semibold tracking-tight sm:text-3xl">{story.prompt}</p>
                 <p className="mt-8 leading-7 text-blue-100">Start with one example. We’ll use it to plan a free preview and quote the features you choose.</p>
                 <a className="mt-6 inline-flex items-center gap-2 font-semibold" href="/contact">Contact KAIZEN <ArrowRight size={17}/></a>
+              </> : personal ? <>
+                <h2 className="text-xl font-semibold">{personal.highlight}</h2>
+                <p className="mt-4 leading-7">{personal.detail}</p>
+                <a href={personal.url} className="mt-6 inline-flex items-center gap-2 font-semibold">Open {story.title} <ArrowUpRight size={17}/></a>
               </> : inHouse ? <>
                 <h2 className="text-xl font-semibold">Try the household flow</h2>
                 <p className="mt-4 leading-7">Choose a city, add a second profile and switch between them from the name at the top of the Today screen.</p>

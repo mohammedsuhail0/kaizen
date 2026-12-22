@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { FAQS } from "../lib/faq.js";
 import { render } from "../dist-ssr/render.js";
-import { rijal, studies, offerings } from "../lib/work.js";
+import { personalProjects, rijal, studies, offerings } from "../lib/work.js";
 import { origin, instagram, guide, serverInfo, capabilities, resource, protocolVersion } from "../lib/agency.js";
 
 const pages = {
@@ -36,12 +36,13 @@ for (const [path, [title, description]] of Object.entries(pages)) {
     }
   }
   const isCase = studies.some(item => item.path === path);
+  const personal = personalProjects.find(item => item.path === path);
   const isRijal = path === rijal.path;
-  const caseImage = isRijal ? rijal.image : "/showcase/images/rawr-floor.webp";
+  const caseImage = personal ? personal.image : isRijal ? rijal.image : "/showcase/images/rawr-floor.webp";
   if (isCase) {
     nodes.push({ "@type": "Article", headline: title, description, author: studio, publisher: studio,
       mainEntityOfPage: url, image: origin + caseImage,
-      about: isRijal ? { "@type": "WebApplication", name: rijal.title, url: rijal.url, creator: studio } : { "@type": "ExerciseGym", name: "RAWR Gym", url: "https://rawrgym.in/" } });
+      about: personal ? { "@type": "WebApplication", name: personal.title, url: personal.url } : isRijal ? { "@type": "WebApplication", name: rijal.title, url: rijal.url, creator: studio } : { "@type": "ExerciseGym", name: "RAWR Gym", url: "https://rawrgym.in/" } });
   }
   if (path === "/") {
     nodes.push({ "@type": "FAQPage", url: url + "#faq", mainEntity: FAQS.map(({q, a}) => ({

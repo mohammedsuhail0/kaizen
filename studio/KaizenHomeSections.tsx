@@ -1,4 +1,4 @@
-import { caseStudy, rijal, offerings } from "../lib/work.js";
+import { caseStudy, rijal, personalProjects, offerings } from "../lib/work.js";
 import { FAQS } from "../lib/faq.js";
 import ui from "./Studio.module.css";
 import styles from "./KaizenSections.module.css";
@@ -101,7 +101,7 @@ const PROJECTS: ShowcaseProject[] = [
     num: "06",
     title: "NovaClass",
     category: "systems",
-    categoryLabel: "Management System",
+    categoryLabel: "Personal project · Attendance",
     summary:
       "Smart attendance and classroom operations tool built for rapid daily tracking and clean reporting.",
     image: "/showcase/images/novaclass.webp",
@@ -113,7 +113,7 @@ const PROJECTS: ShowcaseProject[] = [
     num: "07",
     title: "BroSync",
     category: "web",
-    categoryLabel: "Web App",
+    categoryLabel: "Personal project · Watch parties",
     summary:
       "Collaborative web platform built around real-time sync, clean navigation, and responsive multi-device performance.",
     image: "/showcase/images/brosync.webp",
@@ -416,6 +416,9 @@ export function KaizenHomeSections({
           <div><p>We design the website customers see and the software staff use every day. At RAWR Gym, that means connecting the first enquiry with member check-ins, invoices and renewal reminders.</p>
             <a href={caseStudy.path} className="mt-4 inline-flex items-center gap-2 font-semibold text-[#0142b7] hover:underline">Read the RAWR Gym case study <ArrowUpRight size={18}/></a>
             <a href={rijal.path} className="mt-3 flex items-center gap-2 font-semibold text-[#0142b7] hover:underline">Explore our Rijal al-Fajr prayer tracker <ArrowUpRight size={18}/></a>
+            <div className="mt-4 flex flex-wrap gap-3 text-sm">Personal projects
+              {personalProjects.map(item => <a key={item.path} href={item.path} className="font-semibold text-[#0142b7] hover:underline">{item.title} ↗</a>)}
+            </div>
           </div>
         </KaizenReveal>
         <button className={styles.feature} onClick={() => setSelectedProject(PROJECTS[0])} aria-label="Watch RAWR Gym project">
