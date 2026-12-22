@@ -6,6 +6,8 @@
   "rewrites":[
     {"source":"/","has":[{"type":"header","key":"accept","value":".*text/markdown.*"}],"missing":[{"type":"header","key":"accept","value":".*text/markdown *; *q=0([.]0+)? *(,.*)?"}],"destination":"/guide.md"},
     {"source":"/","destination":"/home.html"},
+    {"source":"/services/:slug","destination":"/services/:slug.html"},
+    {"source":"/work/:slug","destination":"/work/:slug.html"},
     {"source":"/:page(about|contact|terms|pricing)","destination":"/:page.html"}
   ],
   "headers":[

@@ -1,9 +1,11 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { FAQS } from "../lib/faq.js";
 import { render } from "../dist-ssr/render.js";
-import { origin, instagram, services, guide, serverInfo, capabilities, resource, protocolVersion } from "../lib/agency.js";
+import { caseStudy, offerings } from "../lib/work.js";
+import { origin, instagram, guide, serverInfo, capabilities, resource, protocolVersion } from "../lib/agency.js";
 
 const pages = {
+  ...Object.fromEntries([caseStudy, ...offerings].map(item => [item.path, [item.seo, item.description]])),
   "/": ["Web Design & Custom Software in Hyderabad | KAIZEN Labs", "KAIZEN Labs builds websites, online stores and management software in Hyderabad. Explore our work and request a free preview before you pay."],
   "/pricing": ["Website & Software Plans and Pricing | KAIZEN Labs", "Compare website, management system and custom AI software plans. Get a free preview and a fixed quote based on your project scope."],
   "/about": ["About KAIZEN Labs | Hyderabad Design & Software Studio", "See how KAIZEN Labs designs websites and business tools, from a working preview to membership and billing software for RAWR Gym."],
@@ -12,6 +14,7 @@ const pages = {
 };
 
 const company = {
+  foundingDate: "2025",
   sameAs: [instagram],
   "@type": "Organization", "@id": origin + "/#studio", name: "KAIZEN Labs", url: origin + "/",
   logo: origin + "/brand/kaizen-mark.png", telephone: "+916301633463",
@@ -27,8 +30,16 @@ for (const [path, [title, description]] of Object.entries(pages)) {
   const url = origin + path;
   const type = { "/about": "AboutPage", "/contact": "ContactPage" }[path] || "WebPage";
   const nodes = [company, site, { "@type": type, url, name: title, description, about: studio, isPartOf: { "@id": site["@id"] } }];
-  if (path === "/" || path === "/pricing") {
-    nodes.push(...services.map(name => ({ "@type": "Service", name, provider: studio, url: origin + "/pricing" })));
+  for (const item of offerings) {
+    if (path === "/" || path === "/pricing" || path === item.path) {
+      nodes.push({ "@type": "Service", name: item.title, description: item.description, provider: studio, url: origin + item.path });
+    }
+  }
+  const isCase = path === caseStudy.path;
+  if (isCase) {
+    nodes.push({ "@type": "Article", headline: title, description, author: studio, publisher: studio,
+      mainEntityOfPage: url, image: origin + "/showcase/images/rawr-floor.webp",
+      about: { "@type": "ExerciseGym", name: "RAWR Gym", url: "https://rawrgym.in/" } });
   }
   if (path === "/") {
     nodes.push({ "@type": "FAQPage", url: url + "#faq", mainEntity: FAQS.map(({q, a}) => ({
@@ -39,7 +50,7 @@ for (const [path, [title, description]] of Object.entries(pages)) {
     '<title>' + escape(title) + '</title>',
     '<meta name="description" content="' + escape(description) + '">',
     '<link rel="canonical" href="' + url + '">',
-    ...Object.entries({title, description, url, type: "website", site_name: company.name, image: origin + "/brand/kaizen-logo-primary.webp"}).map(
+    ...Object.entries({title, description, url, type: isCase ? "article" : "website", site_name: company.name, image: origin + (isCase ? "/showcase/images/rawr-floor.webp" : "/brand/kaizen-logo-primary.webp")}).map(
       ([key, value]) => '<meta property="og:' + key + '" content="' + escape(value) + '">'
     ),
     '<meta name="twitter:card" content="summary">',
@@ -49,6 +60,7 @@ for (const [path, [title, description]] of Object.entries(pages)) {
     .replace("</head>", () => meta + "\n</head>")
     .replace('<div id="root"></div>', () => '<div id="root">' + render(path) + '</div>');
   if ((html.match(/<h1[ >]/g) || []).length !== 1) throw Error("Expected one heading for " + path);
+  await mkdir("dist" + path.slice(0, path.lastIndexOf("/")), { recursive: true });
   await writeFile("dist" + (path === "/" ? "/index" : path) + ".html", html);
 }
 // Vercel resolves an existing index.html before conditional rewrites.

@@ -1,3 +1,5 @@
+import { caseStudy, offerings } from "../lib/work.js";
+import { Editorial } from "./Editorial";
 import { KaizenHomeRedesign } from "./KaizenHomeRedesign";
 import { KaizenPricingPage } from "./KaizenPricingPage";
 import { instagram, whatsapp } from "../lib/agency.js";
@@ -6,7 +8,7 @@ const details = {
   about: {
     title: "About KAIZEN Labs",
     sections: [
-      ["Design and development in Hyderabad", "We build websites, online stores and the software that teams use behind the scenes. We start by looking at one task your team does every day, then build a preview you can try."],
+      ["Design and development in Hyderabad", "Founded in 2025, KAIZEN Labs is a five-person studio. We build websites, online stores and the software that teams use behind the scenes. We start by looking at one task your team does every day, then build a preview you can try."],
       ["From a gym floor to the front desk", "For RAWR Gym, we connected the public website with tools for memberships, attendance and payments. Staff can track renewals and daily collections in one place."],
     ],
   },
@@ -29,6 +31,8 @@ const details = {
 
 export function Page({ path }: { path: string }) {
   if (path === "/pricing") return <KaizenPricingPage />;
+  const story = [caseStudy, ...offerings].find(item => item.path === path);
+  if (story) return <Editorial story={story} />;
   const key = path.slice(1);
   if (!Object.hasOwn(details, key)) return <KaizenHomeRedesign />;
   const { title, sections } = details[key as keyof typeof details];
@@ -48,6 +52,7 @@ export function Page({ path }: { path: string }) {
           <a href="tel:+916301633463">+91 63016 33463</a>
           <a href={instagram}>Instagram</a>
         </div>
+        {key === "about" && <a className="mt-6 block font-semibold text-[#0142b7]" href={caseStudy.path}>Read the RAWR Gym case study →</a>}
       </main>
       <nav className="flex flex-wrap gap-6 border-t border-gray-200 pt-6 text-[#0142B7]">
         <a href="/">Home</a><a href="/#work">Work</a><a href="/pricing">Pricing</a>

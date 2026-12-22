@@ -1,3 +1,4 @@
+import { caseStudy, offerings } from "../lib/work.js";
 import { FAQS } from "../lib/faq.js";
 import ui from "./Studio.module.css";
 import styles from "./KaizenSections.module.css";
@@ -38,7 +39,7 @@ const PROJECTS: ShowcaseProject[] = [
     category: "systems",
     categoryLabel: "Management System",
     summary:
-      "End-to-end club platform combining a high-contrast public website, member ledger, biometric access sync, GST invoicing, and automated WhatsApp renewal alerts.",
+      "End-to-end club platform combining a high-contrast public website, member ledger, biometric access sync, GST invoicing, and staff-sent WhatsApp renewal reminders.",
     image: "/showcase/images/rawrgym.webp",
     clip: "/showcase/clips/rawrgym.mp4",
     deliverables: ["Management OS", "Biometric sync", "GST & WhatsApp"],
@@ -413,7 +414,9 @@ export function KaizenHomeSections({
             <div className={styles.label}>Featured project</div>
             <h2 className={styles.display}>From the homepage to the front desk<span>.</span></h2>
           </div>
-          <p>We design the website customers see and the software staff use every day. At RAWR Gym, that means connecting the first enquiry with member check-ins, invoices and renewal reminders.</p>
+          <div><p>We design the website customers see and the software staff use every day. At RAWR Gym, that means connecting the first enquiry with member check-ins, invoices and renewal reminders.</p>
+            <a href={caseStudy.path} className="mt-4 inline-flex items-center gap-2 font-semibold text-[#0142b7] hover:underline">Read the RAWR Gym case study <ArrowUpRight size={18}/></a>
+          </div>
         </KaizenReveal>
         <button className={styles.feature} onClick={() => setSelectedProject(PROJECTS[0])} aria-label="Watch RAWR Gym project">
           <img src="/showcase/images/rawr-floor.webp" loading="lazy" alt=""/>
@@ -478,6 +481,9 @@ export function KaizenHomeSections({
             )}</div>
             <ServicePreview key={service} index={service}/>
           </div>
+          <nav aria-label="Service pages" className="mb-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 pt-6">
+            {offerings.map(item => <a key={item.path} href={item.path} className="inline-flex items-center gap-1 text-sm font-semibold hover:text-[#0142b7]">{item.title}<ArrowUpRight size={15}/></a>)}
+          </nav>
           <a href="/pricing" className="inline-flex items-center gap-2 font-semibold text-[#0142b7] hover:underline">Plans & pricing <ArrowUpRight size={18}/></a>
         </div>
       </section>
