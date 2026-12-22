@@ -39,8 +39,8 @@ export function Editorial({ story }: { story: Story }) {
             <img className="mx-auto w-full max-w-4xl rounded-2xl" src={personal.image} alt={story.title + " sign-in page"} />
             <figcaption className="mt-3 text-center text-sm text-[#515762]">{story.title} · Personal project · Public interface</figcaption>
           </figure> : inHouse ? <figure>
-            <img className="mx-auto w-full max-w-3xl rounded-2xl" src={rijal.image} alt="Rijal al-Fajr daily prayer screen with sample check-ins" />
-            <figcaption className="mt-3 text-center text-sm text-[#515762]">An in-house KAIZEN Labs product · Demo data</figcaption>
+            <img className="mx-auto w-full max-w-3xl rounded-2xl" src={rijal.image} alt="Rijal al-Fajr community prayer tracker website" />
+            <figcaption className="mt-3 text-center text-sm text-[#515762]">A free community project by KAIZEN Labs · rijalalfajr.in</figcaption>
           </figure> : project && <figure>
             <img className="w-full rounded-2xl object-cover aspect-[4/3] sm:aspect-[2.5/1]" src="/showcase/images/rawr-floor.webp" alt="The training floor at RAWR Gym in Jahanuma" />
             <figcaption className="mt-3 text-sm text-[#515762]">RAWR Gym · Jahanuma, Hyderabad</figcaption>
@@ -57,8 +57,8 @@ export function Editorial({ story }: { story: Story }) {
                 <p className="mt-4 leading-7">{personal.detail}</p>
                 <a href={personal.url} className="mt-6 inline-flex items-center gap-2 font-semibold">Open {story.title} <ArrowUpRight size={17}/></a>
               </> : inHouse ? <>
-                <h2 className="text-xl font-semibold">Try the household flow</h2>
-                <p className="mt-4 leading-7">Choose a city, add a second profile and switch between them from the name at the top of the Today screen.</p>
+                <h2 className="text-xl font-semibold">Explore a demo household</h2>
+                <p className="mt-4 leading-7">Choose “Explore Demo Household” on the welcome screen. Open Today to see the daily prayer tracker, or Communities to explore group activity.</p>
                 <a href={rijal.url} className="mt-6 inline-flex items-center gap-2 font-semibold">Open the app <ArrowUpRight size={17}/></a>
               </> : <>
                 <h2 className="text-xl font-semibold">How daily collections work</h2>
