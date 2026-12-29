@@ -15,7 +15,7 @@ export function KaizenScopeModal({
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [focus, setFocus] = useState(plan ?? "Custom operational platform");
+  const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<"idle" | "pending" | "sent" | "error" | "limited">("idle");
   const busy = status === "pending";
@@ -33,8 +33,8 @@ export function KaizenScopeModal({
     "Hi Kaizen Labs! Iâ€™d like to discuss a project.",
     name.trim() && "Name: " + name.trim(),
     email.trim() && "Email: " + email.trim(),
-    "Focus: " + focus,
-    plan && plan !== focus && "Plan: " + plan,
+    phone.trim() && "Phone: " + phone.trim(),
+    plan && "Plan: " + plan,
     notes.trim() && "Details: " + notes.trim(),
   ].filter(Boolean).join("\n");
 
@@ -47,7 +47,7 @@ export function KaizenScopeModal({
       const response = await fetch("/api/brief", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, focus, plan, notes, companyUrl }),
+        body: JSON.stringify({ name, email, phone, plan, notes, companyUrl }),
         signal: AbortSignal.timeout(35000),
       });
       if (response.status === 429) setStatus("limited");
@@ -61,7 +61,7 @@ export function KaizenScopeModal({
   const handleResetAndClose = () => {
     if (busy) return;
     setStatus("idle");
-    setFocus(plan ?? "Custom operational platform");
+    setPhone("");
 
     setName("");
     setEmail("");
@@ -130,18 +130,15 @@ export function KaizenScopeModal({
               </div>
 
               <div>
-                <label htmlFor="brief-focus" className="block text-[13px] font-medium text-[#131418]">Primary focus</label>
-                <select id="brief-focus"
-                  value={focus}
-                  onChange={(e) => setFocus(e.target.value)}
+                <label htmlFor="brief-phone" className="block text-[13px] font-medium text-[#131418]">Phone number</label>
+                <input id="brief-phone"
+                  type="tel" autoComplete="tel" inputMode="tel" maxLength={30}
+                  pattern="\+?(?:[\s\(\)\.\-]*[0-9]){7,15}[\s\(\)\.\-]*"
+                  title="Enter 7 to 15 digits, including the country code if needed."
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-[#E1E5EB] bg-white/65 px-3.5 py-2.5 text-base sm:text-[14px] text-[#131418] focus:border-[#0142B7] focus:bg-white focus:outline-none"
-                >
-                  {plan && <option>{plan}</option>}
-                  <option>Custom operational platform</option>
-                  <option>Hardware & biometric integration</option>
-                  <option>Billing & client portal</option>
-                  <option>Design system & web product</option>
-                </select>
+                />
               </div>
 
               <div>

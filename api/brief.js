@@ -25,12 +25,13 @@ export default async function handler(req, res) {
   const body = req.body;
   if (!body || typeof body !== "object" || body.companyUrl) return fail(400);
   const field = key => typeof body[key] === "string" ? body[key].trim() : "";
-  const name = field("name"), email = field("email"), focus = field("focus");
+  const name = field("name"), email = field("email"), phone = field("phone");
   const plan = field("plan"), notes = field("notes");
-  if (!name || name.length > 100 || !focus || focus.length > 120 ||
+  if (!name || name.length > 100 || phone.length > 30 ||
+    (phone && (!/^\+?[0-9 ().-]+$/.test(phone) || !/^[0-9]{7,15}$/.test(phone.replace(/\D/g, "")))) ||
     plan.length > 120 || notes.length > 4000 || email.length > 254 ||
     !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ||
-    /[\r\n\0]/.test(name + focus + plan + email)) return fail(400);
+    /[\r\n\0]/.test(name + phone + plan + email)) return fail(400);
 
   if (limited(req.headers["x-vercel-forwarded-for"] || req.headers["x-real-ip"] || "unknown")) {
     res.setHeader("Retry-After", "60");
@@ -49,10 +50,10 @@ export default async function handler(req, res) {
       from: { name: "KAIZEN Labs Website", address: mailbox },
       to: mailbox,
       replyTo: { name, address: email },
-      subject: "KAIZEN Labs | Start a build — " + focus,
+      subject: "KAIZEN Labs | Start a build — " + (plan || "General enquiry"),
       text: [
         "New project enquiry", "",
-        "Name: " + name, "Email: " + email, "Focus: " + focus,
+        "Name: " + name, "Email: " + email, "Phone: " + (phone || "Not provided"),
         "Plan: " + (plan || "General enquiry"),
         "Submitted: " + new Date().toISOString(), "",
         "Project details", notes || "No notes provided",
