@@ -1,3 +1,4 @@
+import { PhoneLink } from "./PhoneLink";
 import { whatsappLink } from "./contact";
 import glass from "./Island.module.css";
 import { useEffect, useRef, useState } from "react";
@@ -106,6 +107,7 @@ export function KaizenScopeModal({
               Send your project details to Kaizen Labs by email or continue on WhatsApp.
             </p>
 
+            <div className="mt-3 text-sm text-[#0142b7]"><PhoneLink /></div>
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <input type="text" name="companyUrl" hidden autoComplete="off" tabIndex={-1}/>
               <fieldset disabled={busy} className="min-w-0 space-y-4">

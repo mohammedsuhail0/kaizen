@@ -1,3 +1,4 @@
+import { PhoneLink } from "./PhoneLink";
 import { caseStudy, rijal, studies, offerings } from "../lib/work.js";
 import { Editorial } from "./Editorial";
 import { KaizenHomeRedesign } from "./KaizenHomeRedesign";
@@ -49,7 +50,7 @@ export function Page({ path }: { path: string }) {
         ))}
         <div className="mt-10 flex flex-wrap items-center gap-5">
           <a className="rounded-full bg-[#0142B7] px-6 py-3 font-semibold text-white" href={whatsapp}>WhatsApp KAIZEN</a>
-          <a href="tel:+916301633463">+91 63016 33463</a>
+          <PhoneLink />
           <a href={instagram}>Instagram</a>
           <a href={clutch}>Clutch</a>
         </div>
