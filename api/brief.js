@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       subject: "KAIZEN Labs | Start a build — " + focus,
       text: [
         "New project enquiry", "",
-        "Name: " + name, "Work email: " + email, "Focus: " + focus,
+        "Name: " + name, "Email: " + email, "Focus: " + focus,
         "Plan: " + (plan || "General enquiry"),
         "Submitted: " + new Date().toISOString(), "",
         "Project details", notes || "No notes provided",

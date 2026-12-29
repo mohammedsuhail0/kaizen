@@ -69,6 +69,8 @@
   overflow:auto;
   overscroll-behavior:contain;
 }
+.scope, .scope textarea {scrollbar-width:none}
+.scope::-webkit-scrollbar, .scope textarea::-webkit-scrollbar {display:none}
 .scope::backdrop {background:#0c1f4345}
 .scope>div {position:relative;background:#f6faff52;padding:clamp(20px,4vw,32px)}
 .scope input,.scope textarea,.scope select {max-width:100%;border-color:#ffffffcc}

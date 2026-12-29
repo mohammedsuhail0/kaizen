@@ -103,10 +103,6 @@ export function KaizenScopeModal({
             >
               Start a build
             </h3>
-            <p className="mt-2 text-[14px] leading-[1.5] text-[#394456]">
-              Send your project details to Kaizen Labs by email or continue on WhatsApp.
-            </p>
-
             <div className="mt-3 text-sm text-[#0142b7]"><PhoneLink /></div>
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <input type="text" name="companyUrl" hidden autoComplete="off" tabIndex={-1}/>
@@ -118,19 +114,17 @@ export function KaizenScopeModal({
                   required
                   maxLength={100} autoComplete="name" value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Aarav Mehta"
                   className="mt-1.5 w-full rounded-xl border border-[#E1E5EB] bg-white/65 px-3.5 py-2.5 text-base sm:text-[14px] text-[#131418] focus:border-[#0142B7] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="brief-email" className="block text-[13px] font-medium text-[#131418]">Work email</label>
+                <label htmlFor="brief-email" className="block text-[13px] font-medium text-[#131418]">Email</label>
                 <input id="brief-email"
                   type="email"
                   required
                   maxLength={254} autoComplete="email" value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@company.com"
                   className="mt-1.5 w-full rounded-xl border border-[#E1E5EB] bg-white/65 px-3.5 py-2.5 text-base sm:text-[14px] text-[#131418] focus:border-[#0142B7] focus:bg-white focus:outline-none"
                 />
               </div>
@@ -158,7 +152,6 @@ export function KaizenScopeModal({
                   rows={3}
                   maxLength={4000} value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Briefly describe your current bottleneck..."
                   className="mt-1.5 w-full rounded-xl border border-[#E1E5EB] bg-white/65 px-3.5 py-2.5 text-base sm:text-[14px] text-[#131418] focus:border-[#0142B7] focus:bg-white focus:outline-none"
                 />
               </div>
