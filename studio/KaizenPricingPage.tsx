@@ -1,4 +1,4 @@
-import { PhoneLink } from "./PhoneLink";
+import { ContactLinks } from "./PhoneLink";
 import { useState } from "react";
 import { KaizenHeader } from "./KaizenHeader";
 import { KaizenPricingSection } from "./KaizenPricingSection";
@@ -40,7 +40,7 @@ export function KaizenPricingPage() {
             <a href="/about" className="hover:text-[#131418]">
               About
             </a>
-            <PhoneLink />
+            <ContactLinks />
           </div>
         </div>
       </footer>

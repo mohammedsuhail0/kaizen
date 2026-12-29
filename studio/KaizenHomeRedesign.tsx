@@ -1,4 +1,4 @@
-import { PhoneLink } from "./PhoneLink";
+import { ContactLinks } from "./PhoneLink";
 import { KaizenReelHero } from "./KaizenReelHero";
 import { clutch } from "../lib/agency.js";
 import { useState } from "react";
@@ -47,7 +47,7 @@ export function KaizenHomeRedesign() {
           </a>
           <div className={styles.base}>
             <span>© {year} Kaizen Labs</span>
-            <PhoneLink />
+            <ContactLinks />
             <a href="#home">Back to top <ArrowUp size={17}/></a>
           </div>
         </div>
