@@ -27,10 +27,10 @@ export default async function handler(req, res) {
   const field = key => typeof body[key] === "string" ? body[key].trim() : "";
   const name = field("name"), email = field("email"), phone = field("phone");
   const plan = field("plan"), notes = field("notes");
-  if (!name || name.length > 100 || phone.length > 30 ||
-    (phone && (!/^\+?[0-9 ().-]+$/.test(phone) || !/^[0-9]{7,15}$/.test(phone.replace(/\D/g, "")))) ||
+  if (!name || name.length > 100 || !phone || phone.length > 30 ||
+    !/^\+?[0-9 ().-]+$/.test(phone) || !/^[0-9]{7,15}$/.test(phone.replace(/\D/g, "")) ||
     plan.length > 120 || notes.length > 4000 || email.length > 254 ||
-    !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ||
+    (email && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) ||
     /[\r\n\0]/.test(name + phone + plan + email)) return fail(400);
 
   if (limited(req.headers["x-vercel-forwarded-for"] || req.headers["x-real-ip"] || "unknown")) {
@@ -49,11 +49,11 @@ export default async function handler(req, res) {
     const info = await transport.sendMail({
       from: { name: "KAIZEN Labs Website", address: mailbox },
       to: mailbox,
-      replyTo: { name, address: email },
+      replyTo: email ? { name, address: email } : undefined,
       subject: "KAIZEN Labs | Start a build — " + (plan || "General enquiry"),
       text: [
         "New project enquiry", "",
-        "Name: " + name, "Email: " + email, "Phone: " + (phone || "Not provided"),
+        "Name: " + name, "Email: " + (email || "Not provided"), "Phone: " + phone,
         "Plan: " + (plan || "General enquiry"),
         "Submitted: " + new Date().toISOString(), "",
         "Project details", notes || "No notes provided",

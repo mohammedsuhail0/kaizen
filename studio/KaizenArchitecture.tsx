@@ -88,7 +88,7 @@ export function KaizenScopeModal({
           {status === "sent" ? (
             <div role="status" className="py-8 text-center">
               <h3 className="text-2xl font-semibold">Brief sent</h3>
-              <p className="my-4">Thanks, {name}. We’ll reply to {email}.</p>
+              <p className="my-4">Thanks, {name}. We’ll contact you at {email.trim() || phone.trim()}.</p>
               <button onClick={handleResetAndClose} className="cursor-pointer rounded-full bg-[#0142b7] px-6 py-3 text-white">Done</button>
             </div>
           ) : <>
@@ -119,10 +119,9 @@ export function KaizenScopeModal({
               </div>
 
               <div>
-                <label htmlFor="brief-email" className="block text-[13px] font-medium text-[#131418]">Email</label>
+                <label htmlFor="brief-email" className="block text-[13px] font-medium text-[#131418]">Email (optional)</label>
                 <input id="brief-email"
                   type="email"
-                  required
                   maxLength={254} autoComplete="email" value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-[#E1E5EB] bg-white/65 px-3.5 py-2.5 text-base sm:text-[14px] text-[#131418] focus:border-[#0142B7] focus:bg-white focus:outline-none"
@@ -132,7 +131,7 @@ export function KaizenScopeModal({
               <div>
                 <label htmlFor="brief-phone" className="block text-[13px] font-medium text-[#131418]">Phone number</label>
                 <input id="brief-phone"
-                  type="tel" autoComplete="tel" inputMode="tel" maxLength={30}
+                  type="tel" required autoComplete="tel" inputMode="tel" maxLength={30}
                   pattern="\+?(?:[\s\(\)\.\-]*[0-9]){7,15}[\s\(\)\.\-]*"
                   title="Enter 7 to 15 digits, including the country code if needed."
                   value={phone}
@@ -164,10 +163,15 @@ export function KaizenScopeModal({
                 <span>{busy ? "Sending…" : "Send project brief"}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <a href={whatsappLink(brief)} target="_blank" rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#087a52]/30 bg-white/70 px-4 py-3 text-[15px] font-semibold text-[#066645] hover:bg-white">
+              <button type="button" disabled={busy}
+                onClick={event => {
+                  if (event.currentTarget.form?.reportValidity()) {
+                    window.open(whatsappLink(brief), "_blank", "noopener,noreferrer");
+                  }
+                }}
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#087a52]/30 bg-white/70 px-4 py-3 text-[15px] font-semibold text-[#066645] hover:bg-white">
                 <MessageCircle size={19} aria-hidden="true"/> Continue on WhatsApp
-              </a>
+              </button>
             </form>
           </>}
       </div>
